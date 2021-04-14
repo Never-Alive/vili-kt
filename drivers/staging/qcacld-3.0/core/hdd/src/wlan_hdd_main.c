@@ -244,6 +244,7 @@ static unsigned int dev_num = 1;
 static struct cdev wlan_hdd_state_cdev;
 static struct class *class;
 static dev_t device;
+static bool hdd_loaded = false;
 
 /* the Android framework expects this param even though we don't use it */
 #define BUF_LEN 20
@@ -16812,6 +16813,8 @@ static void __hdd_inform_wifi_off(void)
 
 	ucfg_blm_wifi_off(hdd_ctx->pdev);
 }
+
+int hdd_driver_load(void);
 
 static void hdd_inform_wifi_off(void)
 {
